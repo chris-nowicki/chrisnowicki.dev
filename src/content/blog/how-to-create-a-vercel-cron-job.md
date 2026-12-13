@@ -19,7 +19,7 @@ I wanted to be able to show total **ALL TIME** GitHub commits across my reposito
 
 ## Limitations
 
-Vercel has the following [limitations](https://vercel.com/docs/cron-jobs/usage-and-pricing#) based on your plan:
+Vercel has the following [limitations](https://vercel.com/docs/cron-jobs/usage-and-pricing#) based on your plan. The big one: on the **Hobby** plan a cron job can run at most once per day, while **Pro** and **Enterprise** can run as often as once per minute.
 
 ![Screenshot of Vercel cron job limits](/blog/vercel-cron-job-limits.png)
 
@@ -119,6 +119,8 @@ Add a `vercel.json` file in the root of your project folder:
 
 - **path** is the location of the folder we created in step #2
 - **schedule** is telling vercel how often the cron job should run. `*/10 * * * *` is running the cronjob about every 10 minutes. You can play around with different schedules using [crontab guru](https://crontab.guru/#*/10_*_*_*_*).
+
+> **Heads up for Hobby plans:** Vercel only allows Hobby cron jobs to run once per day, so `*/10 * * * *` will fail at deploy with _"Hobby accounts are limited to daily cron jobs. This cron expression would run more than once per day."_ Use a daily schedule like `0 0 * * *` instead, and note that on Hobby Vercel may run it anytime within that hour.
 
 Once that is complete deploy your project to vercel and you can check the status of your cron job by going to the **settings > crons** menu for your project. You should see something like this:
 
