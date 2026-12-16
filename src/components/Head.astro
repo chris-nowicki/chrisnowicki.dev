@@ -107,7 +107,7 @@ const imageUrl = getImageUrl(image)
 <meta property="twitter:image" content={imageUrl} />
 
 <!-- Client Router for SPA-like navigation -->
-<ClientRouter />
+<ClientRouter fallback="swap" />
 
 <!-- Plausible Analytics -->
 <script>

@@ -41,7 +41,7 @@ const ogImageUrl = generateOgImageUrl({
   </div>
   <Container>
     <article class="text-sm sm:text-base">
-      <div class="page-animate" style="--delay: 0ms">
+      <div>
         <BlogPostHeader
           title={post.data.title}
           date={postDate}
@@ -50,14 +50,8 @@ const ogImageUrl = generateOgImageUrl({
           cover={post.data.cover}
         />
       </div>
-      <BlogPortableText
-        value={post.data.content}
-        class="page-animate mt-10"
-        style="--delay: 150ms"
-      />
-      <span
-        class="page-animate font-cursive text-foreground mt-8 block text-4xl"
-        style="--delay: 200ms">
+      <BlogPortableText value={post.data.content} class="mt-10" />
+      <span class="font-cursive text-foreground mt-8 block text-4xl">
         - Chris
       </span>
     </article>

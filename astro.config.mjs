@@ -104,11 +104,10 @@ export default defineConfig({
   // Rules match request paths; anything without a rule (admin, API) is
   // marked no-store. EmDash opts preview, editor and 404 responses out.
   routeRules: {
+    '/': BLOG_CACHE_RULE,
     '/blog': BLOG_CACHE_RULE,
     '/blog/[slug]': BLOG_CACHE_RULE,
     '/sitemap-blog.xml': BLOG_CACHE_RULE,
-    // The LatestPosts server island on the (prerendered) homepage.
-    '/_server-islands/[name]': BLOG_CACHE_RULE,
   },
 
   integrations: [

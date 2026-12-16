@@ -4,7 +4,6 @@ import { NUMBER_OF_ENTRIES } from '@/lib/site'
 import { LATEST_POST_CARD } from '@/lib/styles'
 import { applyCacheHint, getBlogPosts } from '@/utils/blog-helpers'
 import { readingTimeFromPortableText } from '@/utils/reading-time'
-import { cn } from '@/utils/utils'
 
 interface Props {
   limit?: number
@@ -13,7 +12,7 @@ interface Props {
 const { limit = NUMBER_OF_ENTRIES } = Astro.props
 
 const { posts, cacheHint } = await getBlogPosts(limit)
-// Rendered as a server island, so this caches the island response.
+// Forward collection tags to the homepage response cache.
 applyCacheHint(Astro.cache, cacheHint)
 
 const postItems = posts.map((post) => ({
@@ -27,13 +26,12 @@ const postItems = posts.map((post) => ({
 
 {postItems.length > 0 && (
   <LatestPostsSection>
-    {postItems.map((item, index) => (
+    {postItems.map((item) => (
       <a
         href={item.href}
         aria-label={`Read more about ${item.name}`}
-        class={cn(LATEST_POST_CARD, 'animate-fade-in-up')}
-        style={`animation-delay: ${index * 100}ms`}
-        data-astro-prefetch>
+        class={LATEST_POST_CARD}
+        data-astro-prefetch="viewport">
         <div class="flex h-full flex-col py-4 sm:p-4">
           <h3 class="mb-0 text-base font-bold wrap-break-words sm:mb-2 sm:min-h-[2.5em] sm:text-xl">
             {item.name}

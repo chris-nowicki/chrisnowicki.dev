@@ -10,8 +10,8 @@
  *
  * Options:
  *   --base-url <url>        site to test (default http://localhost:4321)
- *   --warm                  crawl /blog and every post, request every image
- *                           URL they reference and report HIT/MISS counts
+ *   --warm                  warm /, /blog, the blog sitemap, every post,
+ *                           and their images; report page timings and cache status
  *   --concurrency <n>       parallel requests in --warm mode (default 6)
  *   --edge-checks <mode>    auto | on | off (default auto). Checks that need
  *                           real Cloudflare infrastructure: Workers Cache
@@ -140,18 +140,32 @@ function extractImageUrls(html: string, pageUrl: URL): URL[] {
   return [...urls.values()]
 }
 
-async function fetchText(url: URL): Promise<string> {
-  const response = await fetch(url, { redirect: 'follow' })
+async function fetchText(url: URL, reportTiming = false): Promise<string> {
+  const started = performance.now()
+  const response = await fetch(url, {
+    redirect: 'follow',
+    signal: AbortSignal.timeout(30_000),
+  })
+  const headersMs = performance.now() - started
+  const body = await response.text()
+  if (reportTiming) {
+    console.log(
+      `  page ${url.pathname}: ${response.status}, ` +
+        `cache=${response.headers.get('cf-cache-status') ?? 'none'}, ` +
+        `headers=${Math.round(headersMs)}ms, ` +
+        `total=${Math.round(performance.now() - started)}ms`
+    )
+  }
   if (!response.ok) {
     throw new Error(`GET ${url.pathname} returned ${response.status}`)
   }
-  return response.text()
+  return body
 }
 
-/** Fetch /blog and every post linked from it. */
-async function crawlBlog(baseUrl: URL) {
+/** Fetch published posts; warming also includes the homepage and sitemap. */
+async function crawlBlog(baseUrl: URL, warmPages = false) {
   const indexUrl = new URL('/blog', baseUrl)
-  const indexHtml = await fetchText(indexUrl)
+  const indexHtml = await fetchText(indexUrl, warmPages)
   const slugs = [
     ...new Set(
       [...indexHtml.matchAll(/href="\/blog\/([a-z0-9-]+)\/?"/gi)].map(
@@ -160,9 +174,14 @@ async function crawlBlog(baseUrl: URL) {
     ),
   ]
   const pages = [{ url: indexUrl, html: indexHtml }]
+  if (warmPages) {
+    const homeUrl = new URL('/', baseUrl)
+    pages.push({ url: homeUrl, html: await fetchText(homeUrl, true) })
+    await fetchText(new URL('/sitemap-blog.xml', baseUrl), true)
+  }
   for (const slug of slugs) {
     const url = new URL(`/blog/${slug}`, baseUrl)
-    pages.push({ url, html: await fetchText(url) })
+    pages.push({ url, html: await fetchText(url, warmPages) })
   }
   const images: ImageUrl[] = []
   const seen = new Set<string>()
@@ -428,13 +447,14 @@ async function verify(options: CliOptions): Promise<CheckResult[]> {
 }
 
 async function warm(options: CliOptions) {
-  const { images } = await crawlBlog(options.baseUrl)
+  const started = Date.now()
+  console.log(`Warming pages at ${options.baseUrl.origin}`)
+  const { images } = await crawlBlog(options.baseUrl, true)
   const statuses = new Map<string, number>()
   const cacheStatuses = new Map<string, number>()
   const failures: string[] = []
   let bytes = 0
   let next = 0
-  const started = Date.now()
 
   const worker = async () => {
     while (next < images.length) {
