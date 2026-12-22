@@ -65,10 +65,10 @@ export const softwareData: SoftwareDataItem[] = [
     link: 'https://alt-tab-macos.netlify.app/',
   },
   {
-    title: 'CleanShot X',
-    description: 'Advanced screenshot and screen recording tool',
-    imageSrc: '/icons/cleanshotx.png',
-    link: 'https://cleanshot.com/',
+    title: 'Bruno',
+    description: 'Git-friendly, open-source API client',
+    imageSrc: '/icons/bruno.png',
+    link: 'https://www.usebruno.com/',
   },
   {
     title: 'Claude',
@@ -77,10 +77,28 @@ export const softwareData: SoftwareDataItem[] = [
     link: 'https://claude.ai/',
   },
   {
+    title: 'CleanShot X',
+    description: 'Advanced screenshot and screen recording tool',
+    imageSrc: '/icons/cleanshotx.png',
+    link: 'https://cleanshot.com/',
+  },
+  {
     title: 'Codex',
     description: 'AI coding agent for building and reviewing software',
     imageSrc: '/icons/codex.png',
     link: 'https://openai.com/codex/',
+  },
+  {
+    title: 'Dia',
+    description: 'AI-powered browser from The Browser Company',
+    imageSrc: '/icons/dia.png',
+    link: 'https://www.diabrowser.com/',
+  },
+  {
+    title: 'Final Cut Pro',
+    description: 'Professional video editor for Mac',
+    imageSrc: '/icons/final-cut-pro.png',
+    link: 'https://www.apple.com/final-cut-pro/',
   },
   {
     title: 'Ghostty',
@@ -101,22 +119,22 @@ export const softwareData: SoftwareDataItem[] = [
     link: 'https://obsidian.md/',
   },
   {
-    title: 'Postman',
-    description: 'API platform for building and testing APIs',
-    imageSrc: '/icons/postman.png',
-    link: 'https://www.postman.com/',
-  },
-  {
     title: 'RayCast',
     description: 'Blazingly fast launcher and productivity tool',
     imageSrc: '/icons/raycast.png',
     link: 'https://www.raycast.com/',
   },
   {
-    title: 'VS Code',
-    description: 'Powerful, extensible code editor',
-    imageSrc: '/icons/vscode.png',
-    link: 'https://code.visualstudio.com/',
+    title: 'Rectangle Pro',
+    description: 'Window management and snapping for macOS',
+    imageSrc: '/icons/rectangle-pro.png',
+    link: 'https://rectangleapp.com/pro/',
+  },
+  {
+    title: 'Screen Studio',
+    description: 'Screen recorder with polished zooms and motion',
+    imageSrc: '/icons/screen-studio.png',
+    link: 'https://screen.studio/',
   },
 ]
 
