@@ -113,6 +113,12 @@ export const softwareData: SoftwareDataItem[] = [
     link: 'https://herdr.dev/',
   },
   {
+    title: 'OBS Studio',
+    description: 'Streaming and recording for talking-head videos',
+    imageSrc: '/icons/obs.png',
+    link: 'https://obsproject.com/',
+  },
+  {
     title: 'Obsidian',
     description: 'Knowledge base and note-taking app with markdown',
     imageSrc: '/icons/obsidian.png',
