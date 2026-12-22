@@ -29,15 +29,15 @@ const ogImageUrl = generateOgImageUrl({
 
       <Picture
         src={DeskSetup}
-        width={768}
-        height={700 * 0.75}
+        width={1536}
+        height={864}
         class="mb-8 aspect-video w-full grayscale transition-all duration-500 ease-in-out hover:grayscale-0"
         alt="Desk Setup"
       />
 
       <Separator label="GitHub" />
 
-      <div class="mb-10 grid grid-cols-1 gap-2 font-mono md:grid-cols-2">
+      <div class="mb-10 grid grid-cols-1 gap-2 font-mono md:grid-cols-3">
         {
           gitHubData.map((gitHub) => (
             <a
@@ -102,7 +102,7 @@ const ogImageUrl = generateOgImageUrl({
 
       <Separator label="Software" />
 
-      <div class="grid grid-cols-2 gap-5 font-mono sm:grid-cols-6 sm:gap-x-10">
+      <div class="grid grid-cols-2 gap-5 font-mono sm:grid-cols-4 sm:gap-x-6 md:grid-cols-5">
         {
           softwareData.map((software) => (
             <a

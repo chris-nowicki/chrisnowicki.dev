@@ -27,7 +27,8 @@ type GitHubDataItem = {
 export const coffeeData: CoffeeDataItem[] = [
   {
     title: 'Aiden Brewer',
-    description: 'Brew the best coffee at home with ease and precision—no barista skills needed.',
+    description:
+      'Brew the best coffee at home with ease and precision—no barista skills needed.',
     imageSrc: '/uses/aiden-brewer.webp',
     link: 'https://fellowproducts.com/products/aiden-precision-coffee-maker',
   },
@@ -64,10 +65,10 @@ export const softwareData: SoftwareDataItem[] = [
     link: 'https://alt-tab-macos.netlify.app/',
   },
   {
-    title: 'CleanShot X',
-    description: 'Advanced screenshot and screen recording tool',
-    imageSrc: '/icons/cleanshotx.png',
-    link: 'https://cleanshot.com/',
+    title: 'Bruno',
+    description: 'Git-friendly, open-source API client',
+    imageSrc: '/icons/bruno.png',
+    link: 'https://www.usebruno.com/',
   },
   {
     title: 'Claude',
@@ -76,10 +77,28 @@ export const softwareData: SoftwareDataItem[] = [
     link: 'https://claude.ai/',
   },
   {
+    title: 'CleanShot X',
+    description: 'Advanced screenshot and screen recording tool',
+    imageSrc: '/icons/cleanshotx.png',
+    link: 'https://cleanshot.com/',
+  },
+  {
     title: 'Codex',
     description: 'AI coding agent for building and reviewing software',
     imageSrc: '/icons/codex.png',
     link: 'https://openai.com/codex/',
+  },
+  {
+    title: 'Dia',
+    description: 'AI-powered browser from The Browser Company',
+    imageSrc: '/icons/dia.png',
+    link: 'https://www.diabrowser.com/',
+  },
+  {
+    title: 'Final Cut Pro',
+    description: 'Professional video editor for Mac',
+    imageSrc: '/icons/final-cut-pro.png',
+    link: 'https://www.apple.com/final-cut-pro/',
   },
   {
     title: 'Ghostty',
@@ -94,16 +113,16 @@ export const softwareData: SoftwareDataItem[] = [
     link: 'https://herdr.dev/',
   },
   {
+    title: 'OBS Studio',
+    description: 'Streaming and recording for talking-head videos',
+    imageSrc: '/icons/obs.png',
+    link: 'https://obsproject.com/',
+  },
+  {
     title: 'Obsidian',
     description: 'Knowledge base and note-taking app with markdown',
     imageSrc: '/icons/obsidian.png',
     link: 'https://obsidian.md/',
-  },
-  {
-    title: 'Postman',
-    description: 'API platform for building and testing APIs',
-    imageSrc: '/icons/postman.png',
-    link: 'https://www.postman.com/',
   },
   {
     title: 'RayCast',
@@ -112,10 +131,16 @@ export const softwareData: SoftwareDataItem[] = [
     link: 'https://www.raycast.com/',
   },
   {
-    title: 'VS Code',
-    description: 'Powerful, extensible code editor',
-    imageSrc: '/icons/vscode.png',
-    link: 'https://code.visualstudio.com/',
+    title: 'Rectangle Pro',
+    description: 'Window management and snapping for macOS',
+    imageSrc: '/icons/rectangle-pro.png',
+    link: 'https://rectangleapp.com/pro/',
+  },
+  {
+    title: 'Screen Studio',
+    description: 'Screen recorder with polished zooms and motion',
+    imageSrc: '/icons/screen-studio.png',
+    link: 'https://screen.studio/',
   },
 ]
 
@@ -126,9 +151,10 @@ export const hardwareData: HardwareDataItem[] = [
     link: 'https://www.apple.com/shop/buy-mac/macbook-pro/16-inch-m3-max',
   },
   {
-    title: 'LG 34" UltraWide Ergo Monitor',
-    description: '34WN780-B ultrawide QHD display with an adjustable Ergo arm',
-    link: 'https://www.lg.com/us/monitors/lg-34wn780-b-ultrawide-monitor',
+    title: 'LG 34" Curved UltraWide Ergo Monitor',
+    description:
+      '34BP88CN-B curved QHD display with USB-C and an adjustable Ergo stand',
+    link: 'https://solutions.lg.com/us/computer-monitors/lg-34bp88cn-b',
   },
   {
     title: 'CalDigit TS4 Docking Station',
@@ -136,14 +162,25 @@ export const hardwareData: HardwareDataItem[] = [
     link: 'https://amzn.to/4aNQvvX',
   },
   {
+    title: 'Anker Nano Charging Station',
+    description: '7-in-1 100W desktop charger with retractable USB-C',
+    link: 'https://www.anker.com/products/a91c8-100w-7-in-1-charging-station',
+  },
+  {
+    title: 'Anker Laptop Power Bank',
+    description: '25,000mAh, 165W power bank with built-in USB-C cables',
+    link: 'https://www.anker.com/products/a1695-anker-power-bank-25000mah-165w',
+  },
+  {
     title: 'Uplift V2 Standing Desk',
     description: 'Adjustable height standing desk',
     link: 'https://www.upliftdesk.com',
   },
   {
-    title: 'Apple Magic Keyboard with Touch ID',
-    description: 'Compact wireless keyboard with Touch ID and Lightning charging',
-    link: 'https://www.bhphotovideo.com/c/product/1658216-REG/apple_mk293ll_a_magic_keyboard_with_touch.html',
+    title: 'Logitech MX Keys Mini for Mac',
+    description:
+      'Compact wireless keyboard with backlit keys and USB-C charging',
+    link: 'https://www.logitech.com/en-us/shop/p/mx-keys-mini-for-mac',
   },
   {
     title: 'Logitech MX Master 4 for Mac',
@@ -154,6 +191,11 @@ export const hardwareData: HardwareDataItem[] = [
     title: 'Audio Technica M50x Headphones',
     description: 'Professional studio monitor headphones',
     link: 'https://a.co/d/iFt6BE7',
+  },
+  {
+    title: 'Audioengine A2+ Speakers',
+    description: 'Powered wireless desktop speakers',
+    link: 'https://audioengine.com/shop/wirelessspeakers/a2-wireless-computer-speakers/',
   },
   {
     title: 'Cloudlifter Preamp',
@@ -169,6 +211,11 @@ export const hardwareData: HardwareDataItem[] = [
     title: 'Elgato Key Light Air',
     description: 'LED panel light for streaming and video',
     link: 'https://amzn.to/3WjETfR',
+  },
+  {
+    title: 'Elgato Key Light Neo',
+    description: 'Compact USB-C light for video calls and streaming',
+    link: 'https://www.elgato.com/us/en/p/key-light-neo',
   },
   {
     title: 'Elgato Stream Deck+',
@@ -209,13 +256,9 @@ export const hardwareData: HardwareDataItem[] = [
 
 export const gitHubData: GitHubDataItem[] = [
   {
-    title: 'mac-setup',
-    description: 'scripts to automate my Mac configuration',
-    link: 'https://github.com/chris-nowicki/mac-setup',
-  },
-  {
     title: 'dotfiles',
-    description: 'configuration files for terminal, editors, and dev tools',
+    description:
+      'Mac setup scripts and config for my terminal, editors, and dev tools',
     link: 'https://github.com/chris-nowicki/dotfiles',
   },
   {
