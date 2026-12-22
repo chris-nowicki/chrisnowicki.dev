@@ -162,6 +162,11 @@ export const hardwareData: HardwareDataItem[] = [
     link: 'https://amzn.to/4aNQvvX',
   },
   {
+    title: 'CalDigit Thunderbolt 4 Element Hub',
+    description: 'Compact hub with Thunderbolt 4 and 10Gbps USB-A ports',
+    link: 'https://www.caldigit.com/thunderbolt-4-element-hub/',
+  },
+  {
     title: 'Anker Nano Charging Station',
     description: '7-in-1 100W desktop charger with retractable USB-C',
     link: 'https://www.anker.com/products/a91c8-100w-7-in-1-charging-station',
