@@ -1,15 +1,11 @@
 ---
-const items = [
-  { label: 'Working on', value: 'Developer experience tooling at Commerce' },
-  { label: 'Learning', value: 'Cloudflare Workers & Agent Orchestration' },
-  { label: 'Reading', value: 'Dungeon Crawler Carl' },
-]
+import { NOW_ITEMS } from '@/data/home'
 ---
 
 <section class="bento-card bg-card p-5 md:p-7">
   <h3 class="bento-label mb-6 text-muted-foreground">Now</h3>
   <ul class="divide-y divide-border">
-    {items.map(({ label, value }) => (
+    {NOW_ITEMS.map(({ label, value }) => (
       <li class="flex flex-col gap-2 py-5 first:pt-0 last:pb-0">
         <span class="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{label}</span>
         <span class="text-sm text-foreground">{value}</span>

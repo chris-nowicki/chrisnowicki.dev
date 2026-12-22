@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets'
 
 import Me from '@/assets/images/me.jpg'
+import { PROFILE } from '@/data/home'
 ---
 
 <section class="relative mt-12 pb-8 md:mt-20">
@@ -26,20 +27,18 @@ import Me from '@/assets/images/me.jpg'
 
       <!-- Job title -->
       <p class="hero-animate mt-3 font-mono text-sm uppercase tracking-widest text-muted-foreground" style="--delay: 120ms">
-        Developer Experience Engineer
+        {PROFILE.role}
       </p>
 
       <!-- Company -->
       <p class="hero-animate mt-1 text-sm text-muted-foreground" style="--delay: 130ms">
-        Working at <a href="https://www.commerce.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground hover:underline">Commerce</a>
+        Working at <a href={PROFILE.employer.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground hover:underline">{PROFILE.employer.name}</a>
       </p>
 
       <!-- Bio -->
       <div class="hero-animate mt-8 max-w-lg space-y-4" style="--delay: 150ms">
         <p class="text-lg leading-relaxed text-muted-foreground">
-          When I'm not making developers' lives easier with docs and dev tools,
-          you'll find me tinkering with new tech, optimizing my productivity setup,
-          or hunting for the perfect cheeseburger.
+          {PROFILE.bio}
         </p>
       </div>
 
@@ -47,7 +46,7 @@ import Me from '@/assets/images/me.jpg'
       <div class="hero-animate mt-6" style="--delay: 200ms">
         <blockquote>
           <p class="font-cursive text-2xl text-muted-foreground sm:text-3xl">
-            Oh, and coffee. Lots of coffee!
+            {PROFILE.aside}
           </p>
         </blockquote>
       </div>

@@ -49,6 +49,17 @@ pnpm typecheck        # TypeScript type checking
 - **Static data** in `src/data/` (speaking.ts, uses.ts)
 - **Site constants** in `src/lib/site.ts` (navigation, social links, metadata)
 
+### Markdown pages
+
+- Every page using `PageLayout` has a Markdown twin at the same path + `.md`
+  (home is `/index.md`), served by `*.md.ts` endpoints in `src/pages` that
+  use `src/lib/markdown.ts`.
+- `Head.astro` and `Footer.astro` link to the Markdown twin automatically.
+- A NEW page needs a matching `.md.ts` endpoint and an entry in
+  `src/pages/llms.txt.ts`.
+- New MDX components used in content must be handled in `contentToMarkdown`
+  in `src/lib/markdown.ts`, or the build throws.
+
 ## Code Style
 
 ### Formatting (Prettier)
@@ -100,6 +111,7 @@ rather than inventing new treatments:
 - `src/utils/utils.ts` - `cn()` utility, `formatDate()`
 - `src/utils/blog-helpers.ts` - Blog post fetching and sorting
 - `src/utils/og-image.ts` - Cloudinary OG image URL generation
+- `src/lib/markdown.ts` - Markdown export helpers (`getMarkdownPath`, `contentToMarkdown`)
 
 ## Environment Variables
 
