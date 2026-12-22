@@ -55,7 +55,7 @@ import Me from '@/assets/images/me.jpg'
     </div>
 
     <!-- Right: Photo -->
-    <div class="hero-animate order-1 flex md:justify-center md:order-2" style="--delay: 100ms">
+    <div class="order-1 flex md:justify-center md:order-2">
       <div class="flex flex-col items-center">
         <!-- Photo container -->
         <div class="h-36 w-36 overflow-hidden rounded-xl border border-border shadow-lg sm:h-44 sm:w-44 lg:h-52 lg:w-52">
@@ -63,6 +63,7 @@ import Me from '@/assets/images/me.jpg'
             src={Me}
             alt="Photo of Chris Nowicki"
             loading="eager"
+            fetchpriority="high"
             width={220}
             class="h-full w-full object-cover"
           />
