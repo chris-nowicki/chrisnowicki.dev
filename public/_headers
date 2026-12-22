@@ -1,2 +1,11 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+/*.md
+  ! Content-Type
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://www.chrisnowicki.dev/:splat/>; rel="canonical"
+
+/index.md
+  ! Link
+  Link: <https://www.chrisnowicki.dev/>; rel="canonical"

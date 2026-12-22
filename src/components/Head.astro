@@ -4,6 +4,8 @@ import '@/styles/global.css'
 import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
 
+import { absoluteUrl, getMarkdownPath } from '@/lib/markdown'
+
 interface Props {
   title: string
   description: string
@@ -78,6 +80,9 @@ const imageUrl = getImageUrl(image)
 
 <!-- Sitemap -->
 <link rel="sitemap" href="/sitemap-index.xml" />
+
+<!-- Markdown version for AI agents -->
+<link rel="alternate" type="text/markdown" href={absoluteUrl(getMarkdownPath(Astro.url.pathname))} />
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>

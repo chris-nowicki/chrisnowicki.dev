@@ -1,25 +1,18 @@
 ---
-import { getCollection, render } from 'astro:content'
+import { render } from 'astro:content'
 
 import Container from '@/components/Container.astro'
 import SpeakingResources from "@/components/SpeakingResources.astro";
 import YouTube from '@/components/YouTube.astro'
 import PageLayout from '@/layouts/PageLayout.astro'
 import generateOgImageUrl from '@/utils/og-image'
+import { getSpeakingDetailEntries } from '@/utils/speaking-helpers'
 import { formatDate } from '@/utils/utils'
 
 export async function getStaticPaths() {
-  const talks = await getCollection(
-    'speaking',
-    ({ data }) => !import.meta.env.PROD || !data.draft
-  )
+  const talks = await getSpeakingDetailEntries()
 
-  const talksWithDetail = talks.filter(
-    (entry) =>
-      Boolean(entry.data.slidesSlug) || (entry.body?.trim().length ?? 0) > 0
-  )
-
-  return talksWithDetail.map((entry) => ({
+  return talks.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
   }))
